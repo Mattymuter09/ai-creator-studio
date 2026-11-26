@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b14">
+<meta name="description" content="AI Creator Studio - Your creative workspace for stories, scenes, image prompts, video prompts and YouTube content.">
+<title>AI Creator Studio | Create Smarter</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#090b14;--panel:#121625;--panel2:#191f30;--line:#293149;--text:#f4f5ff;--muted:#929bb2;--purple:#8b70ff;--blue:#4e9dff;--green:#42d6a0}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+header{padding:20px 5%;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800}
+.logo-icon{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#8b70ff,#438dff);display:grid;place-items:center;font-size:21px}
+header small{color:var(--green);font-size:11px;border:1px solid #285d50;padding:6px 10px;border-radius:20px}
+.hero{text-align:center;padding:48px 18px 30px}
+.eyebrow{color:#ae9aff;font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(30px,7vw,52px);line-height:1.13;margin:15px 0;background:linear-gradient(90deg,#fff,#a99aff,#69b5ff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:14px;line-height:1.7;max-width:520px;margin:auto}
+main{max-width:1000px;margin:auto;padding:15px 16px 55px}
+.section-title{font-size:19px;margin:20px 0 15px}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tool{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px 12px;text-align:left;color:white;cursor:pointer;min-height:105px;transition:.2s}
+.tool:hover,.tool.active{border-color:var(--purple);background:#1c1a34}
+.tool .emoji{font-size:24px;display:block;margin-bottom:10px}
+.tool strong{font-size:13px;display:block}
+.tool span:last-child{font-size:11px;color:var(--muted);display:block;margin-top:5px;line-height:1.4}
+.workspace{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:20px}
+.workspace h2{font-size:20px;margin-bottom:7px}
+.sub{color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:20px}
+label{display:block;font-size:13px;font-weight:bold;margin:16px 0 9px}
+input,textarea,select{width:100%;background:#0b0e19;border:1px solid var(--line);border-radius:10px;color:white;padding:13px;font:14px Arial;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--purple)}
+textarea{resize:vertical;min-height:115px;line-height:1.6}
+select{appearance:auto}
+button{font-weight:bold}
+.generate{width:100%;border:0;border-radius:11px;background:linear-gradient(100deg,#7959f5,#477ef7);color:white;padding:15px;margin-top:18px;font-size:15px;cursor:pointer}
+.generate:active{opacity:.8}
+.output{display:none;margin-top:22px;border:1px solid #343454;border-radius:13px;padding:15px;background:#0c1020}
+.output-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.output-head strong{font-size:14px}
+.copy{background:#292343;color:#c9bbff;border:1px solid #574a86;border-radius:8px;padding:9px 12px;cursor:pointer}
+#result{white-space:pre-wrap;line-height:1.8;font-size:13px;color:#dce1f5;overflow-wrap:anywhere}
+.note{margin-top:17px;color:var(--muted);font-size:11px;line-height:1.6}
+footer{text-align:center;padding:24px 15px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+footer b{color:#b19dff}
+@media(max-width:600px){.tools{grid-template-columns:repeat(2,1fr)}header{padding:16px}.hero{padding-top:38px}.workspace{padding:16px}.tool{min-height:100px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo"><div class="logo-icon">✦</div> AI Creator Studio</div>
+ <small>✦ FREE STUDIO</small>
+</header>
+
+<section class="hero">
+ <div class="eyebrow">YOUR CREATIVE WORKSPACE</div>
+ <h1>Turn Your Ideas Into<br>Amazing Content.</h1>
+ <p>Create stories, video scenes, image prompts, voiceovers and YouTube content — all in one place.</p>
+</section>
+
+<main>
+ <h2 class="section-title">✦ Choose Your Creative Tool</h2>
+ <div class="tools">
+  <button class="tool active" data-tool="story"><span class="emoji">📖</span><strong>Story Generator</strong><span>Build an exciting story idea</span></button>
+  <button class="tool" data-tool="scenes"><span class="emoji">🎬</span><strong>Scene Converter</strong><span>Turn a story into scenes</span></button>
+  <button class="tool" data-tool="image"><span class="emoji">🖼️</span><strong>Image Prompts</strong><span>Create detailed visual prompts</span></button>
+  <button class="tool" data-tool="video"><span class="emoji">🎥</span><strong>Video Prompts</strong><span>Plan cinematic video shots</span></button>
+  <button class="tool" data-tool="voice"><span class="emoji">🎙️</span><strong>Voiceover Writer</strong><span>Prepare narration and dialogue</span></button>
+  <button class="tool" data-tool="youtube"><span class="emoji">▶️</span><strong>YouTube SEO</strong><span>Titles and descriptions</span></button>
+ </div>
+
+ <section class="workspace">
+  <h2 id="toolTitle">📖 Story Generator</h2>
+  <p class="sub" id="toolDescription">Give your idea and create a story concept.</p>
+
+  <label for="idea">Your idea or topic</label>
+  <textarea id="idea" placeholder="Example: A village where nobody is allowed to open their doors after midnight..."></textarea>
+
+  <label for="style">Choose your style</label>
+  <select id="style">
+   <option>Fantasy</option>
+   <option>Horror and Mystery</option>
+   <option>Adventure</option>
+   <option>Action</option>
+   <option>Emotional</option>
+   <option>Comedy</option>
+   <option>Realistic Cinematic</option>
+   <option>Roblox Animation</option>
+   <option>Anime Style</option>
+  </select>
+
+  <label for="length">Content length</label>
+  <select id="length">
+   <option>Short (30 seconds)</option>
+   <option selected>Medium (60 seconds)</option>
+   <option>Long (2 minutes)</option>
+  </select>
+
+  <button class="generate" id="generate">✦ Generate Content</button>
+
+  <div class="output" id="output">
+   <div class="output-head">
+    <strong>✦ Your Generated Content</strong>
+    <button class="copy" id="copy">Copy Text</button>
+   </div>
+   <div id="result"></div>
+  </div>
+  <p class="note">Note: This starter version uses built-in templates. Connect an AI service later for original AI-generated content.</p>
+ </section>
+</main>
+
+<footer>
+ <b>✦ AI Creator Studio</b><br><br>
+ Create Smarter. Create Faster.<br>
+ Your creative journey starts here.
+</footer>
+
+<script>
+const descriptions={
+ story:["Story Generator","Turn a simple idea into a structured story concept."],
+ scenes:["Story to Scenes","Break your story into a sequence of visual scenes."],
+ image:["Image Prompt Generator","Create detailed image prompts for AI image tools."],
+ video:["Video Prompt Generator","Write cinematic instructions for AI video tools."],
+ voice:["Voiceover Writer","Prepare a narration script for your video."],
+ youtube:["YouTube SEO Generator","Create a title, description and hashtags."]
+};
+let current="story";
+const $=id=>document.getElementById(id);
+
+document.querySelectorAll(".tool").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".tool").forEach(x=>x.classList.remove("active"));
+  btn.classList.add("active");
+  current=btn.dataset.tool;
+  $("toolTitle").textContent=descriptions[current][0];
+  $("toolDescription").textContent=descriptions[current][1];
+  $("output").style.display="none";
+ });
+});
+
+function generate(){
+ const idea=$("idea").value.trim();
+ if(!idea){alert("Please enter your idea or topic first.");$("idea").focus();return;}
+ const style=$("style").value;
+ const length=$("length").value;
+ const name=style+" creative project";
+ let result="";
+ const sceneCount=length.includes("30")?3:length.includes("2 minutes")?8:5;
+
+ if(current==="story"){
+ result=`TITLE: ${name}\n\nGENRE: ${style}\n\nSTORY IDEA:\n${idea}\n\nOPENING:\nSomething unusual was happening. Nobody knew why, but the signs were impossible to ignore.\n\nTHE JOURNEY:\nOur main character discovers a mystery connected to this idea: ${idea}. At first, everything seems normal. But each new discovery makes the situation more dangerous. A hidden truth changes everything they believed.\n\nTHE CLIMAX:\nJust when all hope seems lost, the main character must make one final decision. The truth is finally revealed, and the consequences are greater than anyone expected.\n\nENDING:\nThe mystery reaches its conclusion, leaving the audience with one unforgettable final moment.\n\nCREATOR NOTE:\nExpand the plot with original characters, specific locations and dialogue before publishing.`;
+ }
+ if(current==="scenes"){
+ result=`STORY: ${idea}\nSTYLE: ${style}\n\n`;
+ for(let i=1;i<=sceneCount;i++){
+ result+=`SCENE ${i}\nVISUAL: Show the next important moment of the story: ${idea}\nACTION: The characters move naturally and react to the events.\nCAMERA: ${i===1?"Wide establishing shot":i===sceneCount?"Slow cinematic close-up":"Medium tracking shot"}.\nLIGHTING: Cinematic ${style.toLowerCase()} atmosphere.\nAUDIO: Background ambience and suitable sound effects.\n\n`;
+ }
+ }
+ if(current==="image"){
+ result=`IMAGE GENERATION PROMPT\n\nMain concept: ${idea}\nVisual style: ${style}\n\nCreate a highly detailed cinematic image showing the main subject in a carefully designed environment. Use expressive characters, clear composition, realistic textures, detailed backgrounds, dramatic lighting, atmospheric depth and professional visual storytelling.\n\nCAMERA: Wide cinematic composition, eye-level perspective.\nLIGHTING: Dramatic directional lighting with soft shadows.\nQUALITY: Highly detailed, polished professional artwork.\nMOOD: ${style}.\n\nNEGATIVE PROMPT:\nBlurry image, distorted anatomy, extra fingers, duplicate characters, unreadable text, low resolution, watermark.`;
+ }
+ if(current==="video"){
+ result=`AI VIDEO GENERATION PROMPT\n\nCONCEPT: ${idea}\nSTYLE: ${style}\nDURATION: ${length}\n\nSCENE DIRECTION:\nCreate a cinematic animated sequence based on the concept. Characters must have consistent clothing, facial features, body proportions and appearance throughout.\n\nACTION:\nShow the main subject performing a natural action related to: ${idea}.\n\nCAMERA MOVEMENT:\nBegin with a wide establishing shot. Slowly move toward the main subject. Use smooth tracking and controlled cinematic camera movement.\n\nLIGHTING:\nAtmospheric lighting, natural shadows and detailed environments.\n\nMOTION:\nFluid character movement, natural expressions, realistic environmental motion.\n\nIMPORTANT:\nNo sudden character changes, no flickering, no unwanted text, no random scene transitions.`;
+ }
+ if(current==="voice"){
+ result=`VOICEOVER SCRIPT\n\nTOPIC: ${idea}\nSTYLE: ${style}\n\n[HOOK]\nImagine a world where something unbelievable could happen at any moment...\n\n[MAIN NARRATION]\nIt all begins with one extraordinary situation: ${idea}. Nobody knows exactly what will happen next. As the story unfolds, the tension grows and every decision matters.\n\n[CLIMAX]\nBut just when everything seems decided, something unexpected changes the entire situation.\n\n[ENDING]\nAnd that is the moment nobody will ever forget.\n\nVOICE DIRECTION:\nUse expressive narration, natural pauses, clear pronunciation and emotional emphasis. Adjust the script to match your actual footage.`;
+ }
+ if(current==="youtube"){
+ const clean=idea.slice(0,65);
+ result=`YOUTUBE TITLE IDEAS\n\n1. ${clean} | An Incredible ${style} Story!\n2. You Won't Believe What Happens Next!\n3. The Mystery Behind ${clean}\n\nDESCRIPTION\nWelcome to an exciting ${style.toLowerCase()} experience! Watch this creative video inspired by: ${idea}.\n\nEnjoy the video? Like, share and subscribe for more original content!\n\nHASHTAGS\n#${style.replace(/[^a-z]/gi,"")} #Animation #Story #AIVideo #YouTubeShorts #CreativeStories\n\nTHUMBNAIL IDEA\nUse one expressive main character, a dramatic background and 3-5 bold words that create curiosity.`;
+ }
+ $("result").textContent=result;
+ $("output").style.display="block";
+ $("output").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+$("generate").addEventListener("click",generate);
+$("copy").addEventListener("click",async()=>{
+ const text=$("result").textContent;
+ try{
+ await navigator.clipboard.writeText(text);
+ $("copy").textContent="Copied!";
+ }catch(e){
+ const area=document.createElement("textarea");
+ area.value=text;document.body.appendChild(area);
+ area.select();document.execCommand("copy");area.remove();
+ $("copy").textContent="Copied!";
+ }
+ setTimeout(()=>$("copy").textContent="Copy Text",1800);
+});
+</script>
+</body>
+</html>
